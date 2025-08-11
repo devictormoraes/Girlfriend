@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Perguntinha Carinhosa 💖</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background-image: url('https://i.postimg.cc/4ycN11mL/fundo.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    h1 {
+      color: #ff3399;
+      margin-bottom: 50px;
+      background-color: rgba(255,255,255,0.7);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #yesBtn { background-color: #66ff99; }
+    #noBtn { background-color: #ff6666; position: absolute; }
+    #playMusicBtn { background-color: #ffd966; }
+  </style>
+</head>
+<body>
+
+  <h1>Você quer casar comigo? 🥺</h1><br>
+  <button id="yesBtn">Sim 💘</button>
+  <button id="noBtn">Não 😢</button><br>
+  <button id="playMusicBtn">Tocar música 🎵</button>
+
+  <audio id="musicaFofa" loop>
+    <source src="https://www.dropbox.com/scl/fi/t42ixqf52dnfr7g8l9sz7/Hozier-Too-Sweet-Official-Video.MP3?rlkey=kg8v9pq2j9af2id0xlkxgn126&dl=1"
+            type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const music = document.getElementById('musicaFofa');
+    const playBtn = document.getElementById('playMusicBtn');
+
+    function playMusicSafe() {
+      music.play().then(() => {
+        playBtn.innerText = 'Música tocando 🎶';
+      }).catch(err => {
+        console.error("Erro ao tocar música:", err);
+        alert("Não foi possível reproduzir o áudio — verifique o link ou permissões.");
+      });
+    }
+
+    yesBtn.addEventListener('click', () => {
+      playMusicSafe();
+      alert('Eu sabia que você ia dizer sim! Lets have sex 😍');
+    });
+
+    playMusicBtn.addEventListener('click', () => {
+      playMusicSafe();
+    });
+
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 50));
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+  </script>
+
+</body>
+</html>
